@@ -1,7 +1,0 @@
-> Task :app:compileJava UP-TO-DATE
-> Task :app:processResources UP-TO-DATE
-> Task :app:classes UP-TO-DATE
-> Task :app:run
-
-BUILD SUCCESSFUL in 3s
-3 actionable tasks: 1 executed, 2 up-to-date
