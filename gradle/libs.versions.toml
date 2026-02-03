@@ -1,0 +1,25 @@
+[versions]
+javafx = "23.0.1"
+sshd = "2.12.0"
+slf4j = "2.0.12"
+logback = "1.5.3"
+junit-jupiter = "5.10.2"
+picocli = "4.7.5"
+winrm4j = "0.12.3"
+
+[libraries]
+javafx-controls = { module = "org.openjfx:javafx-controls", version.ref = "javafx" }
+javafx-fxml = { module = "org.openjfx:javafx-fxml", version.ref = "javafx" }
+javafx-graphics = { module = "org.openjfx:javafx-graphics", version.ref = "javafx" }
+javafx-swing = { module = "org.openjfx:javafx-swing", version.ref = "javafx" }
+sshd-core = { module = "org.apache.sshd:sshd-core", version.ref = "sshd" }
+sshd-sftp = { module = "org.apache.sshd:sshd-sftp", version.ref = "sshd" }
+sshd-common = { module = "org.apache.sshd:sshd-common", version.ref = "sshd" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
+picocli = { module = "info.picocli:picocli", version.ref = "picocli" }
+winrm4j = { module = "io.cloudsoft.windows:winrm4j", version.ref = "winrm4j" }
+
+[plugins]
+javafx = { id = "org.openjfx.javafxplugin", version = "0.1.0" }

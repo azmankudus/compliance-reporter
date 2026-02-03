@@ -1,0 +1,6 @@
+hostname
+whoami
+id -a
+pwd
+date
+echo 'Hello from Local Execution!'

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.antigravity.auditor.AuditorController">
+   <center>
+       <VBox fx:id="terminalContainer" style="-fx-background-color: black; -fx-padding: 0;">
+          <TextArea fx:id="terminalOutput" editable="false" BorderPane.alignment="CENTER" 
+                    style="-fx-control-inner-background: black; -fx-text-fill: white; -fx-font-family: 'Monospaced';"
+                    VBox.vgrow="ALWAYS">
+              <font>
+                  <Font name="Monospaced Regular" size="14.0" />
+              </font>
+          </TextArea>
+       </VBox>
+   </center>
+</BorderPane>

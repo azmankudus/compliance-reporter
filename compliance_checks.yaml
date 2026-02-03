@@ -1,0 +1,145 @@
+# Linux Server Baseline Compliance Checks
+# Version: 1.0
+
+metadata:
+  name: "Linux Server Baseline Compliance"
+  version: "1.0"
+  author: "Security Team"
+  created: "2026-02-03"
+  description: "Basic compliance checks for Linux servers"
+
+checks:
+  - id: CHECK_001
+    description: "Verify hostname is set"
+    category: "System Identity"
+    command: "hostname"
+    expected_result:
+      type: "not_empty"
+    severity: "low"
+    platform: "linux"
+    tags: ["baseline", "identity"]
+    remediation:
+      description: "Set the system hostname using hostnamectl"
+      command: "hostnamectl set-hostname <desired_hostname>"
+
+  - id: CHECK_002
+    description: "Verify current user identity"
+    category: "Access Control"
+    command: "whoami"
+    expected_result:
+      type: "not_empty"
+    severity: "info"
+    platform: "linux"
+    tags: ["baseline", "access"]
+    remediation:
+      description: "Ensure you are logged in as the expected user"
+      command: null
+
+  - id: CHECK_003
+    description: "Verify user group memberships"
+    category: "Access Control"
+    command: "id -a"
+    expected_result:
+      type: "not_empty"
+    severity: "medium"
+    platform: "linux"
+    tags: ["baseline", "access"]
+    remediation:
+      description: "Review and correct group memberships"
+      command: "usermod -aG <group> <user>"
+
+  - id: CHECK_004
+    description: "Verify current working directory"
+    category: "System State"
+    command: "pwd"
+    expected_result:
+      type: "not_empty"
+    severity: "info"
+    platform: "linux"
+    tags: ["baseline"]
+    remediation:
+      description: "Navigate to expected directory"
+      command: "cd /expected/path"
+
+  - id: CHECK_005
+    description: "Verify system date and time"
+    category: "System Configuration"
+    command: "date"
+    expected_result:
+      type: "not_empty"
+    severity: "medium"
+    platform: "linux"
+    tags: ["baseline", "ntp"]
+    remediation:
+      description: "Synchronize system time with NTP"
+      command: "timedatectl set-ntp true"
+
+  - id: CHECK_006
+    description: "Verify SSH service is running"
+    category: "Services"
+    command: "systemctl is-active sshd"
+    expected_result:
+      type: "equals"
+      value: "active"
+    severity: "high"
+    platform: "linux"
+    tags: ["services", "ssh"]
+    remediation:
+      description: "Start and enable SSH service"
+      command: "systemctl enable --now sshd"
+
+  - id: CHECK_007
+    description: "Verify firewall is enabled"
+    category: "Security"
+    command: "systemctl is-active firewalld || systemctl is-active ufw"
+    expected_result:
+      type: "contains"
+      value: "active"
+    severity: "critical"
+    platform: "linux"
+    tags: ["security", "firewall"]
+    remediation:
+      description: "Enable the firewall service"
+      command: "systemctl enable --now firewalld"
+
+  - id: CHECK_008
+    description: "Verify SELinux or AppArmor is enforcing"
+    category: "Security"
+    command: "getenforce 2>/dev/null || aa-status --enabled 2>/dev/null && echo enabled"
+    expected_result:
+      type: "contains"
+      value: "Enforcing"
+    severity: "critical"
+    platform: "linux"
+    tags: ["security", "mac"]
+    remediation:
+      description: "Set SELinux to enforcing mode"
+      command: "setenforce 1 && sed -i 's/SELINUX=.*/SELINUX=enforcing/' /etc/selinux/config"
+
+  - id: CHECK_009
+    description: "Verify no empty passwords in shadow file"
+    category: "Access Control"
+    command: "awk -F: '($2 == \"\") {print $1}' /etc/shadow"
+    expected_result:
+      type: "equals"
+      value: ""
+    severity: "critical"
+    platform: "linux"
+    tags: ["security", "passwords", "cis"]
+    remediation:
+      description: "Lock accounts with empty passwords"
+      command: "passwd -l <username>"
+
+  - id: CHECK_010
+    description: "Verify root login is disabled via SSH"
+    category: "Access Control"
+    command: "grep -E '^PermitRootLogin' /etc/ssh/sshd_config"
+    expected_result:
+      type: "contains"
+      value: "no"
+    severity: "high"
+    platform: "linux"
+    tags: ["security", "ssh", "cis"]
+    remediation:
+      description: "Disable root login in SSH config"
+      command: "sed -i 's/^PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config && systemctl restart sshd"
